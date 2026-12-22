@@ -1,0 +1,800 @@
+[
+  {
+    "scenario": "1_valid_invoice",
+    "result": {
+      "id": "91f0c39f-2191-4795-b7e8-56ac1d594077",
+      "correlation_id": "d2f9d594-c674-4acb-bb5d-21286a6fb35d",
+      "status": "validated",
+      "document": {
+        "kind": "invoice",
+        "invoice_number": "INV-001",
+        "vendor_id": "V-001",
+        "employee_id": null,
+        "amount": "120000.00",
+        "currency": "INR",
+        "po_amount": "120000.00",
+        "po_currency": null,
+        "document_ref": null,
+        "vendor_risk": "unknown",
+        "payment_details_changed": false
+      },
+      "reason": "All configured checks completed without exceptions; no payment authorized.",
+      "payment_authorized": false,
+      "created_at": "2026-12-01T07:48:30.337879Z",
+      "updated_at": "2026-12-01T07:48:30.535172Z",
+      "findings": [],
+      "results": {
+        "reconciliation": {
+          "schema_version": "1.0",
+          "correlation_id": "d2f9d594-c674-4acb-bb5d-21286a6fb35d",
+          "agent": "reconciliation",
+          "mode": "mock",
+          "findings": [],
+          "extracted_document": null,
+          "recommendation": "Development mock; no model inference."
+        },
+        "fraud": {
+          "schema_version": "1.0",
+          "correlation_id": "d2f9d594-c674-4acb-bb5d-21286a6fb35d",
+          "agent": "fraud",
+          "mode": "mock",
+          "findings": [],
+          "extracted_document": null,
+          "recommendation": "Development mock; no model inference."
+        },
+        "policy": {
+          "schema_version": "1.0",
+          "correlation_id": "d2f9d594-c674-4acb-bb5d-21286a6fb35d",
+          "agent": "policy",
+          "mode": "mock",
+          "findings": [],
+          "extracted_document": null,
+          "recommendation": "Development mock; no model inference."
+        }
+      },
+      "audit": [
+        {
+          "sequence": 1,
+          "event": "submitted",
+          "details": {
+            "kind": "invoice"
+          },
+          "created_at": "2026-12-01T07:48:30.340929Z"
+        },
+        {
+          "sequence": 2,
+          "event": "started",
+          "details": {},
+          "created_at": "2026-12-01T07:48:30.358742Z"
+        },
+        {
+          "sequence": 3,
+          "event": "validate",
+          "details": {
+            "missing": []
+          },
+          "created_at": "2026-12-01T07:48:30.376298Z"
+        },
+        {
+          "sequence": 4,
+          "event": "identity",
+          "details": {
+            "duplicate": false
+          },
+          "created_at": "2026-12-01T07:48:30.415679Z"
+        },
+        {
+          "sequence": 5,
+          "event": "reconciliation",
+          "details": {
+            "mode": "mock",
+            "finding_codes": []
+          },
+          "created_at": "2026-12-01T07:48:30.436647Z"
+        },
+        {
+          "sequence": 6,
+          "event": "fraud",
+          "details": {
+            "mode": "mock",
+            "finding_codes": []
+          },
+          "created_at": "2026-12-01T07:48:30.462314Z"
+        },
+        {
+          "sequence": 7,
+          "event": "policy",
+          "details": {
+            "mode": "mock",
+            "finding_codes": []
+          },
+          "created_at": "2026-12-01T07:48:30.490380Z"
+        },
+        {
+          "sequence": 8,
+          "event": "decision",
+          "details": {
+            "status": "validated",
+            "reason": "All configured checks completed without exceptions; no payment authorized."
+          },
+          "created_at": "2026-12-01T07:48:30.514375Z"
+        },
+        {
+          "sequence": 9,
+          "event": "completed",
+          "details": {
+            "status": "validated"
+          },
+          "created_at": "2026-12-01T07:48:30.536685Z"
+        }
+      ]
+    }
+  },
+  {
+    "scenario": "2_po_mismatch",
+    "result": {
+      "id": "e6fcc689-dc5c-4d3e-884e-4f21b5ee6aa8",
+      "correlation_id": "05649922-06b9-4f8c-b2ed-089f1fa8383e",
+      "status": "pending_approval",
+      "document": {
+        "kind": "invoice",
+        "invoice_number": "INV-002",
+        "vendor_id": "V-001",
+        "employee_id": null,
+        "amount": "125000.00",
+        "currency": "INR",
+        "po_amount": "120000.00",
+        "po_currency": null,
+        "document_ref": null,
+        "vendor_risk": "unknown",
+        "payment_details_changed": false
+      },
+      "reason": "Exceptions require human review.",
+      "payment_authorized": false,
+      "created_at": "2026-12-01T07:48:30.557913Z",
+      "updated_at": "2026-12-01T07:48:30.751569Z",
+      "findings": [
+        {
+          "code": "PO_MISMATCH",
+          "message": "Invoice minus PO = 5000.00 INR.",
+          "severity": "warning",
+          "source": "reconciliation"
+        },
+        {
+          "code": "PO_GUARD",
+          "message": "Invoice minus PO = 5000.00 INR.",
+          "severity": "warning",
+          "source": "orchestrator"
+        }
+      ],
+      "results": {
+        "reconciliation": {
+          "schema_version": "1.0",
+          "correlation_id": "05649922-06b9-4f8c-b2ed-089f1fa8383e",
+          "agent": "reconciliation",
+          "mode": "mock",
+          "findings": [
+            {
+              "code": "PO_MISMATCH",
+              "message": "Invoice minus PO = 5000.00 INR.",
+              "severity": "warning",
+              "source": "reconciliation"
+            }
+          ],
+          "extracted_document": null,
+          "recommendation": "Development mock; no model inference."
+        },
+        "fraud": {
+          "schema_version": "1.0",
+          "correlation_id": "05649922-06b9-4f8c-b2ed-089f1fa8383e",
+          "agent": "fraud",
+          "mode": "mock",
+          "findings": [],
+          "extracted_document": null,
+          "recommendation": "Development mock; no model inference."
+        },
+        "policy": {
+          "schema_version": "1.0",
+          "correlation_id": "05649922-06b9-4f8c-b2ed-089f1fa8383e",
+          "agent": "policy",
+          "mode": "mock",
+          "findings": [],
+          "extracted_document": null,
+          "recommendation": "Development mock; no model inference."
+        }
+      },
+      "audit": [
+        {
+          "sequence": 10,
+          "event": "submitted",
+          "details": {
+            "kind": "invoice"
+          },
+          "created_at": "2026-12-01T07:48:30.562606Z"
+        },
+        {
+          "sequence": 11,
+          "event": "started",
+          "details": {},
+          "created_at": "2026-12-01T07:48:30.588818Z"
+        },
+        {
+          "sequence": 12,
+          "event": "validate",
+          "details": {
+            "missing": []
+          },
+          "created_at": "2026-12-01T07:48:30.605940Z"
+        },
+        {
+          "sequence": 13,
+          "event": "identity",
+          "details": {
+            "duplicate": false
+          },
+          "created_at": "2026-12-01T07:48:30.642948Z"
+        },
+        {
+          "sequence": 14,
+          "event": "reconciliation",
+          "details": {
+            "mode": "mock",
+            "finding_codes": [
+              "PO_MISMATCH"
+            ]
+          },
+          "created_at": "2026-12-01T07:48:30.665066Z"
+        },
+        {
+          "sequence": 15,
+          "event": "fraud",
+          "details": {
+            "mode": "mock",
+            "finding_codes": []
+          },
+          "created_at": "2026-12-01T07:48:30.685643Z"
+        },
+        {
+          "sequence": 16,
+          "event": "policy",
+          "details": {
+            "mode": "mock",
+            "finding_codes": []
+          },
+          "created_at": "2026-12-01T07:48:30.707485Z"
+        },
+        {
+          "sequence": 17,
+          "event": "decision",
+          "details": {
+            "status": "pending_approval",
+            "reason": "Exceptions require human review."
+          },
+          "created_at": "2026-12-01T07:48:30.729320Z"
+        },
+        {
+          "sequence": 18,
+          "event": "completed",
+          "details": {
+            "status": "pending_approval"
+          },
+          "created_at": "2026-12-01T07:48:30.755397Z"
+        }
+      ]
+    }
+  },
+  {
+    "scenario": "3_duplicate_invoice",
+    "result": {
+      "id": "a45119e9-f98f-4bfd-a32e-630e823859c6",
+      "correlation_id": "03729df4-ecac-4b18-92a1-5e0784325b0f",
+      "status": "held",
+      "document": {
+        "kind": "invoice",
+        "invoice_number": "INV-001",
+        "vendor_id": "V-001",
+        "employee_id": null,
+        "amount": "120000.00",
+        "currency": "INR",
+        "po_amount": "120000.00",
+        "po_currency": null,
+        "document_ref": null,
+        "vendor_risk": "unknown",
+        "payment_details_changed": false
+      },
+      "reason": "High-risk findings require authorized human review.",
+      "payment_authorized": false,
+      "created_at": "2026-12-01T07:48:30.773513Z",
+      "updated_at": "2026-12-01T07:48:30.967995Z",
+      "findings": [
+        {
+          "code": "DUPLICATE_INVOICE",
+          "message": "Vendor and invoice number already recorded. Investigate duplicate.",
+          "severity": "high",
+          "source": "fraud"
+        },
+        {
+          "code": "DUPLICATE_GUARD",
+          "message": "Persisted vendor/invoice identity already exists.",
+          "severity": "high",
+          "source": "orchestrator"
+        }
+      ],
+      "results": {
+        "reconciliation": {
+          "schema_version": "1.0",
+          "correlation_id": "03729df4-ecac-4b18-92a1-5e0784325b0f",
+          "agent": "reconciliation",
+          "mode": "mock",
+          "findings": [],
+          "extracted_document": null,
+          "recommendation": "Development mock; no model inference."
+        },
+        "fraud": {
+          "schema_version": "1.0",
+          "correlation_id": "03729df4-ecac-4b18-92a1-5e0784325b0f",
+          "agent": "fraud",
+          "mode": "mock",
+          "findings": [
+            {
+              "code": "DUPLICATE_INVOICE",
+              "message": "Vendor and invoice number already recorded. Investigate duplicate.",
+              "severity": "high",
+              "source": "fraud"
+            }
+          ],
+          "extracted_document": null,
+          "recommendation": "Development mock; no model inference."
+        },
+        "policy": {
+          "schema_version": "1.0",
+          "correlation_id": "03729df4-ecac-4b18-92a1-5e0784325b0f",
+          "agent": "policy",
+          "mode": "mock",
+          "findings": [],
+          "extracted_document": null,
+          "recommendation": "Development mock; no model inference."
+        }
+      },
+      "audit": [
+        {
+          "sequence": 19,
+          "event": "submitted",
+          "details": {
+            "kind": "invoice"
+          },
+          "created_at": "2026-12-01T07:48:30.774512Z"
+        },
+        {
+          "sequence": 20,
+          "event": "started",
+          "details": {},
+          "created_at": "2026-12-01T07:48:30.799105Z"
+        },
+        {
+          "sequence": 21,
+          "event": "validate",
+          "details": {
+            "missing": []
+          },
+          "created_at": "2026-12-01T07:48:30.814938Z"
+        },
+        {
+          "sequence": 22,
+          "event": "identity",
+          "details": {
+            "duplicate": true
+          },
+          "created_at": "2026-12-01T07:48:30.841632Z"
+        },
+        {
+          "sequence": 23,
+          "event": "reconciliation",
+          "details": {
+            "mode": "mock",
+            "finding_codes": []
+          },
+          "created_at": "2026-12-01T07:48:30.869481Z"
+        },
+        {
+          "sequence": 24,
+          "event": "fraud",
+          "details": {
+            "mode": "mock",
+            "finding_codes": [
+              "DUPLICATE_INVOICE"
+            ]
+          },
+          "created_at": "2026-12-01T07:48:30.891658Z"
+        },
+        {
+          "sequence": 25,
+          "event": "policy",
+          "details": {
+            "mode": "mock",
+            "finding_codes": []
+          },
+          "created_at": "2026-12-01T07:48:30.917251Z"
+        },
+        {
+          "sequence": 26,
+          "event": "decision",
+          "details": {
+            "status": "held",
+            "reason": "High-risk findings require authorized human review."
+          },
+          "created_at": "2026-12-01T07:48:30.938663Z"
+        },
+        {
+          "sequence": 27,
+          "event": "completed",
+          "details": {
+            "status": "held"
+          },
+          "created_at": "2026-12-01T07:48:30.973809Z"
+        }
+      ]
+    }
+  },
+  {
+    "scenario": "4_missing_information",
+    "result": {
+      "id": "ee3a2c72-ab65-4c0a-8847-82560b5fd615",
+      "correlation_id": "a11a2ef3-6ca7-43e1-972d-7c48a58d42c6",
+      "status": "correction_required",
+      "document": {
+        "kind": "invoice",
+        "invoice_number": null,
+        "vendor_id": "V-002",
+        "employee_id": null,
+        "amount": "5000.00",
+        "currency": "INR",
+        "po_amount": null,
+        "po_currency": null,
+        "document_ref": null,
+        "vendor_risk": "unknown",
+        "payment_details_changed": false
+      },
+      "reason": "Missing mandatory fields: invoice_number",
+      "payment_authorized": false,
+      "created_at": "2026-12-01T07:48:31.008333Z",
+      "updated_at": "2026-12-01T07:48:31.130201Z",
+      "findings": [],
+      "results": {},
+      "audit": [
+        {
+          "sequence": 28,
+          "event": "submitted",
+          "details": {
+            "kind": "invoice"
+          },
+          "created_at": "2026-12-01T07:48:31.011332Z"
+        },
+        {
+          "sequence": 29,
+          "event": "started",
+          "details": {},
+          "created_at": "2026-12-01T07:48:31.043953Z"
+        },
+        {
+          "sequence": 30,
+          "event": "validate",
+          "details": {
+            "missing": [
+              "invoice_number"
+            ]
+          },
+          "created_at": "2026-12-01T07:48:31.058704Z"
+        },
+        {
+          "sequence": 31,
+          "event": "decision",
+          "details": {
+            "status": "correction_required",
+            "reason": "Missing mandatory fields: invoice_number"
+          },
+          "created_at": "2026-12-01T07:48:31.088416Z"
+        },
+        {
+          "sequence": 32,
+          "event": "completed",
+          "details": {
+            "status": "correction_required"
+          },
+          "created_at": "2026-12-01T07:48:31.136035Z"
+        }
+      ]
+    }
+  },
+  {
+    "scenario": "5_high_risk_payment",
+    "result": {
+      "id": "18794cc6-02d1-45f1-a432-e6045181dd76",
+      "correlation_id": "ba8d73e1-fe5f-4bb3-8ec3-1228e2d4dbcd",
+      "status": "held",
+      "document": {
+        "kind": "invoice",
+        "invoice_number": "INV-005",
+        "vendor_id": "V-RISK",
+        "employee_id": null,
+        "amount": "50000.00",
+        "currency": "INR",
+        "po_amount": null,
+        "po_currency": null,
+        "document_ref": null,
+        "vendor_risk": "high",
+        "payment_details_changed": true
+      },
+      "reason": "High-risk findings require authorized human review.",
+      "payment_authorized": false,
+      "created_at": "2026-12-01T07:48:31.163461Z",
+      "updated_at": "2026-12-01T07:48:31.451315Z",
+      "findings": [
+        {
+          "code": "RISK_GUARD",
+          "message": "High vendor risk, changed payment details or high transaction value.",
+          "severity": "high",
+          "source": "orchestrator"
+        }
+      ],
+      "results": {
+        "reconciliation": {
+          "schema_version": "1.0",
+          "correlation_id": "ba8d73e1-fe5f-4bb3-8ec3-1228e2d4dbcd",
+          "agent": "reconciliation",
+          "mode": "mock",
+          "findings": [],
+          "extracted_document": null,
+          "recommendation": "Development mock; no model inference."
+        },
+        "fraud": {
+          "schema_version": "1.0",
+          "correlation_id": "ba8d73e1-fe5f-4bb3-8ec3-1228e2d4dbcd",
+          "agent": "fraud",
+          "mode": "mock",
+          "findings": [],
+          "extracted_document": null,
+          "recommendation": "Development mock; no model inference."
+        },
+        "policy": {
+          "schema_version": "1.0",
+          "correlation_id": "ba8d73e1-fe5f-4bb3-8ec3-1228e2d4dbcd",
+          "agent": "policy",
+          "mode": "mock",
+          "findings": [],
+          "extracted_document": null,
+          "recommendation": "Development mock; no model inference."
+        }
+      },
+      "audit": [
+        {
+          "sequence": 33,
+          "event": "submitted",
+          "details": {
+            "kind": "invoice"
+          },
+          "created_at": "2026-12-01T07:48:31.166992Z"
+        },
+        {
+          "sequence": 34,
+          "event": "started",
+          "details": {},
+          "created_at": "2026-12-01T07:48:31.189090Z"
+        },
+        {
+          "sequence": 35,
+          "event": "validate",
+          "details": {
+            "missing": []
+          },
+          "created_at": "2026-12-01T07:48:31.202383Z"
+        },
+        {
+          "sequence": 36,
+          "event": "identity",
+          "details": {
+            "duplicate": false
+          },
+          "created_at": "2026-12-01T07:48:31.263644Z"
+        },
+        {
+          "sequence": 37,
+          "event": "reconciliation",
+          "details": {
+            "mode": "mock",
+            "finding_codes": []
+          },
+          "created_at": "2026-12-01T07:48:31.292294Z"
+        },
+        {
+          "sequence": 38,
+          "event": "fraud",
+          "details": {
+            "mode": "mock",
+            "finding_codes": []
+          },
+          "created_at": "2026-12-01T07:48:31.326319Z"
+        },
+        {
+          "sequence": 39,
+          "event": "policy",
+          "details": {
+            "mode": "mock",
+            "finding_codes": []
+          },
+          "created_at": "2026-12-01T07:48:31.369008Z"
+        },
+        {
+          "sequence": 40,
+          "event": "decision",
+          "details": {
+            "status": "held",
+            "reason": "High-risk findings require authorized human review."
+          },
+          "created_at": "2026-12-01T07:48:31.421163Z"
+        },
+        {
+          "sequence": 41,
+          "event": "completed",
+          "details": {
+            "status": "held"
+          },
+          "created_at": "2026-12-01T07:48:31.453566Z"
+        }
+      ]
+    }
+  },
+  {
+    "scenario": "6_expense_policy_violation",
+    "result": {
+      "id": "57f2f696-3bd0-4083-b1dd-ebf4dedc9147",
+      "correlation_id": "b94f1a56-9416-432a-aefc-629fb84f2237",
+      "status": "pending_approval",
+      "document": {
+        "kind": "expense",
+        "invoice_number": null,
+        "vendor_id": null,
+        "employee_id": "EMP-001",
+        "amount": "15000.00",
+        "currency": "INR",
+        "po_amount": null,
+        "po_currency": null,
+        "document_ref": null,
+        "vendor_risk": "unknown",
+        "payment_details_changed": false
+      },
+      "reason": "Exceptions require human review.",
+      "payment_authorized": false,
+      "created_at": "2026-12-01T07:48:31.468140Z",
+      "updated_at": "2026-12-01T07:48:31.679969Z",
+      "findings": [
+        {
+          "code": "EXPENSE_LIMIT",
+          "message": "Expense exceeds configured 10000 INR limit.",
+          "severity": "warning",
+          "source": "policy"
+        },
+        {
+          "code": "POLICY_GUARD",
+          "message": "Expense exceeds configured policy limit.",
+          "severity": "warning",
+          "source": "orchestrator"
+        }
+      ],
+      "results": {
+        "reconciliation": {
+          "schema_version": "1.0",
+          "correlation_id": "b94f1a56-9416-432a-aefc-629fb84f2237",
+          "agent": "reconciliation",
+          "mode": "mock",
+          "findings": [],
+          "extracted_document": null,
+          "recommendation": "Development mock; no model inference."
+        },
+        "fraud": {
+          "schema_version": "1.0",
+          "correlation_id": "b94f1a56-9416-432a-aefc-629fb84f2237",
+          "agent": "fraud",
+          "mode": "mock",
+          "findings": [],
+          "extracted_document": null,
+          "recommendation": "Development mock; no model inference."
+        },
+        "policy": {
+          "schema_version": "1.0",
+          "correlation_id": "b94f1a56-9416-432a-aefc-629fb84f2237",
+          "agent": "policy",
+          "mode": "mock",
+          "findings": [
+            {
+              "code": "EXPENSE_LIMIT",
+              "message": "Expense exceeds configured 10000 INR limit.",
+              "severity": "warning",
+              "source": "policy"
+            }
+          ],
+          "extracted_document": null,
+          "recommendation": "Development mock; no model inference."
+        }
+      },
+      "audit": [
+        {
+          "sequence": 42,
+          "event": "submitted",
+          "details": {
+            "kind": "expense"
+          },
+          "created_at": "2026-12-01T07:48:31.471306Z"
+        },
+        {
+          "sequence": 43,
+          "event": "started",
+          "details": {},
+          "created_at": "2026-12-01T07:48:31.490790Z"
+        },
+        {
+          "sequence": 44,
+          "event": "validate",
+          "details": {
+            "missing": []
+          },
+          "created_at": "2026-12-01T07:48:31.511842Z"
+        },
+        {
+          "sequence": 45,
+          "event": "identity",
+          "details": {
+            "duplicate": false
+          },
+          "created_at": "2026-12-01T07:48:31.542110Z"
+        },
+        {
+          "sequence": 46,
+          "event": "reconciliation",
+          "details": {
+            "mode": "mock",
+            "finding_codes": []
+          },
+          "created_at": "2026-12-01T07:48:31.568540Z"
+        },
+        {
+          "sequence": 47,
+          "event": "fraud",
+          "details": {
+            "mode": "mock",
+            "finding_codes": []
+          },
+          "created_at": "2026-12-01T07:48:31.601734Z"
+        },
+        {
+          "sequence": 48,
+          "event": "policy",
+          "details": {
+            "mode": "mock",
+            "finding_codes": [
+              "EXPENSE_LIMIT"
+            ]
+          },
+          "created_at": "2026-12-01T07:48:31.624148Z"
+        },
+        {
+          "sequence": 49,
+          "event": "decision",
+          "details": {
+            "status": "pending_approval",
+            "reason": "Exceptions require human review."
+          },
+          "created_at": "2026-12-01T07:48:31.652224Z"
+        },
+        {
+          "sequence": 50,
+          "event": "completed",
+          "details": {
+            "status": "pending_approval"
+          },
+          "created_at": "2026-12-01T07:48:31.681963Z"
+        }
+      ]
+    }
+  }
+]

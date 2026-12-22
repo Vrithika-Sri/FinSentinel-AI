@@ -1,0 +1,367 @@
+{
+  "$defs": {
+    "AgentResult": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "correlation_id": {
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "agent": {
+          "enum": [
+            "document",
+            "reconciliation",
+            "fraud",
+            "policy"
+          ],
+          "title": "Agent",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "mock",
+            "service"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "maxItems": 100,
+          "title": "Findings",
+          "type": "array"
+        },
+        "extracted_document": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Document"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "recommendation": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Recommendation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "correlation_id",
+        "agent",
+        "mode"
+      ],
+      "title": "AgentResult",
+      "type": "object"
+    },
+    "AuditView": {
+      "additionalProperties": false,
+      "properties": {
+        "sequence": {
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "event": {
+          "title": "Event",
+          "type": "string"
+        },
+        "details": {
+          "additionalProperties": true,
+          "title": "Details",
+          "type": "object"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sequence",
+        "event",
+        "details",
+        "created_at"
+      ],
+      "title": "AuditView",
+      "type": "object"
+    },
+    "Document": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "invoice",
+            "expense"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "invoice_number": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Invoice Number"
+        },
+        "vendor_id": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vendor Id"
+        },
+        "employee_id": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Employee Id"
+        },
+        "amount": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amount"
+        },
+        "currency": {
+          "default": "INR",
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        },
+        "po_amount": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Po Amount"
+        },
+        "po_currency": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z]{3}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Po Currency"
+        },
+        "document_ref": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Ref"
+        },
+        "vendor_risk": {
+          "default": "unknown",
+          "enum": [
+            "unknown",
+            "low",
+            "high"
+          ],
+          "title": "Vendor Risk",
+          "type": "string"
+        },
+        "payment_details_changed": {
+          "default": false,
+          "title": "Payment Details Changed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Document",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "severity": {
+          "default": "warning",
+          "enum": [
+            "info",
+            "warning",
+            "high"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "source"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "Status": {
+      "enum": [
+        "submitted",
+        "running",
+        "correction_required",
+        "pending_approval",
+        "held",
+        "validated",
+        "approved",
+        "rejected",
+        "failed"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "correlation_id": {
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/Status"
+    },
+    "document": {
+      "$ref": "#/$defs/Document"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "payment_authorized": {
+      "const": false,
+      "default": false,
+      "title": "Payment Authorized",
+      "type": "boolean"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "results": {
+      "additionalProperties": {
+        "$ref": "#/$defs/AgentResult"
+      },
+      "title": "Results",
+      "type": "object"
+    },
+    "audit": {
+      "items": {
+        "$ref": "#/$defs/AuditView"
+      },
+      "title": "Audit",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "correlation_id",
+    "status",
+    "document",
+    "reason",
+    "created_at",
+    "updated_at",
+    "findings",
+    "results",
+    "audit"
+  ],
+  "title": "WorkflowView",
+  "type": "object"
+}

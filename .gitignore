@@ -1,0 +1,42 @@
+# Python virtual environments, tools & bytecode caches
+.venv/
+venv/
+env/
+.tools/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Vite dependencies & build outputs
+node_modules/
+dist/
+dist-ssr/
+
+# Local environment & secret files (retain .env.example templates)
+.env
+.env.*
+!.env.example
+*.local
+
+# Local SQLite database files
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+
+# Archives & logs
+*.zip
+logs/
+*.log
+npm-debug.log*
+
+# Editor & OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

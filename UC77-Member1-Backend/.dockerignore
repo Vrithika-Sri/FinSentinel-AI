@@ -1,0 +1,8 @@
+.tools
+.git
+.qodo
+.env
+*.db*
+__pycache__
+.pytest_cache
+.venv

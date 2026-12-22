@@ -1,0 +1,8 @@
+[
+  {"name":"1_valid_invoice","expected_status":"validated","document":{"kind":"invoice","invoice_number":"INV-001","vendor_id":"V-001","amount":"120000.00","po_amount":"120000.00","currency":"INR"}},
+  {"name":"2_po_mismatch","expected_status":"pending_approval","document":{"kind":"invoice","invoice_number":"INV-002","vendor_id":"V-001","amount":"125000.00","po_amount":"120000.00","currency":"INR"}},
+  {"name":"3_duplicate_invoice","expected_status":"held","document":{"kind":"invoice","invoice_number":"INV-001","vendor_id":"V-001","amount":"120000.00","po_amount":"120000.00","currency":"INR"}},
+  {"name":"4_missing_information","expected_status":"correction_required","document":{"kind":"invoice","vendor_id":"V-002","amount":"5000.00","currency":"INR"}},
+  {"name":"5_high_risk_payment","expected_status":"held","document":{"kind":"invoice","invoice_number":"INV-005","vendor_id":"V-RISK","amount":"50000.00","currency":"INR","vendor_risk":"high","payment_details_changed":true}},
+  {"name":"6_expense_policy_violation","expected_status":"pending_approval","document":{"kind":"expense","employee_id":"EMP-001","amount":"15000.00","currency":"INR"}}
+]
